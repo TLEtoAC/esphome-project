@@ -1,0 +1,26 @@
+esphome:
+  name: virtual-smart-plug # Changed underscore to hyphen
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf # Added the recommended framework
+
+wifi:
+  ssid: "Test 01"
+  password: "Test1234"
+
+logger:
+
+ota:
+  platform: esphome # Added the required platform key
+
+mqtt:
+  broker: "broker.hivemq.com"
+  port: 1883
+
+switch:
+  - platform: gpio
+    pin: GPIO13 # Changed from GPIO12 to a safer pin
+    name: "Virtual Plug Relay"
+    id: virtual_relay
